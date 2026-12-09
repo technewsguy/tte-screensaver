@@ -6,7 +6,7 @@
         "Icon": "preferences-desktop-screensaver",
         "Category": "Utilities",
         "License": "MIT",
-        "Version": "1.1.1",
+        "Version": "1.1.2",
         "EnabledByDefault": true,
         "Authors": [
             {
