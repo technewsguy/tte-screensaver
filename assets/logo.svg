@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8be9fd"/><stop offset=".5" stop-color="#bd93f9"/><stop offset="1" stop-color="#ff79c6"/>
+  </linearGradient>
+  <radialGradient id="bg" cx=".5" cy=".45" r=".75">
+    <stop offset="0" stop-color="#1a1b2e"/><stop offset="1" stop-color="#07070c"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" rx="96" fill="url(#bg)"/>
+<g font-family="Hack" font-weight="bold">
+<text x="180" y="112" font-size="25" fill="#8be9fd" opacity="0.80">+</text>
+<text x="198" y="72" font-size="23" fill="#8be9fd" opacity="0.40">▒</text>
+<text x="70" y="86" font-size="22" fill="#f1fa8c" opacity="0.42">:</text>
+<text x="280" y="104" font-size="22" fill="#f1fa8c" opacity="0.41">·</text>
+<text x="121" y="89" font-size="26" fill="#f1fa8c" opacity="0.38">:</text>
+<text x="377" y="83" font-size="20" fill="#50fa7b" opacity="0.83">•</text>
+<text x="164" y="462" font-size="18" fill="#50fa7b" opacity="0.44">░</text>
+<text x="403" y="447" font-size="23" fill="#8be9fd" opacity="0.38">·</text>
+<text x="320" y="467" font-size="28" fill="#ff79c6" opacity="0.74">░</text>
+<text x="50" y="243" font-size="18" fill="#8be9fd" opacity="0.62">:</text>
+<text x="372" y="103" font-size="19" fill="#50fa7b" opacity="0.85">•</text>
+<text x="277" y="421" font-size="27" fill="#f1fa8c" opacity="0.50">▒</text>
+<text x="466" y="336" font-size="21" fill="#bd93f9" opacity="0.43">.</text>
+<text x="45" y="399" font-size="19" fill="#ff79c6" opacity="0.35">▒</text>
+<text x="178" y="101" font-size="28" fill="#f1fa8c" opacity="0.71">*</text>
+<text x="237" y="416" font-size="29" fill="#f1fa8c" opacity="0.57">▒</text>
+<text x="465" y="234" font-size="18" fill="#f1fa8c" opacity="0.38">*</text>
+<text x="245" y="97" font-size="23" fill="#50fa7b" opacity="0.61">·</text>
+<text x="77" y="91" font-size="21" fill="#ff79c6" opacity="0.61">.</text>
+<text x="66.0" y="202.6" font-size="24.28" xml:space="preserve" fill="url(#g)">████████╗████████╗███████╗</text>
+<text x="66.0" y="226.9" font-size="24.28" xml:space="preserve" fill="url(#g)">╚══██╔══╝╚══██╔══╝██╔════╝</text>
+<text x="66.0" y="251.1" font-size="24.28" xml:space="preserve" fill="url(#g)">   ██║      ██║   █████╗</text>
+<text x="66.0" y="275.4" font-size="24.28" xml:space="preserve" fill="url(#g)">   ██║      ██║   ██╔══╝</text>
+<text x="66.0" y="299.7" font-size="24.28" xml:space="preserve" fill="url(#g)">   ██║      ██║   ███████╗</text>
+<text x="66.0" y="324.0" font-size="24.28" xml:space="preserve" fill="url(#g)">   ╚═╝      ╚═╝   ╚══════╝</text>
+</g>
+</svg>

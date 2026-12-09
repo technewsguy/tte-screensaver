@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="128" alt="TTE Screensaver logo"></p>
+
 # TTE Screensaver
 
 An animated text screensaver for the KDE Plasma 6 desktop, made for **SteamOS Desktop Mode**.
@@ -7,6 +9,8 @@ ASCII-art word ("SteamOS" by default). Move the mouse or press a key to close it
 
 Inspired by the [Omarchy](https://omarchy.org/screensaver/) screensaver: same effects, same
 text size, and the same way of picking effects.
+
+![The fireworks effect forming the banner](assets/gallery/1-fireworks.png)
 
 > Not affiliated with or endorsed by Valve. "SteamOS" is only the default banner text.
 
