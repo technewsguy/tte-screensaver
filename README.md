@@ -10,6 +10,9 @@ ASCII-art word ("SteamOS" by default). Move the mouse or press a key to close it
 Inspired by the [Omarchy](https://omarchy.org/screensaver/) screensaver: same effects, same
 text size, and the same way of picking effects.
 
+**Get it from the [KDE Store](https://www.opendesktop.org/p/2383868/)**, or install it from
+source (see [Install](#install)).
+
 ![The fireworks effect forming the banner](assets/gallery/1-fireworks.png)
 
 > Not affiliated with or endorsed by Valve. "SteamOS" is only the default banner text.
@@ -39,6 +42,8 @@ Game Mode isn't supported, and it's tested on a single monitor.
 ## Install
 
 ### From Plasma (KDE Store)
+
+Store page: https://www.opendesktop.org/p/2383868/
 
 1. Right-click the desktop or panel → **Add or Manage Widgets** → **Get New** →
    **Download New Plasma Widgets**.
