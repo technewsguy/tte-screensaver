@@ -34,20 +34,26 @@ Game Mode isn't supported, and it's tested on a single monitor.
 
 ## Install
 
+### From Plasma (KDE Store)
+
+1. Right-click the desktop or panel → **Add or Manage Widgets** → **Get New** →
+   **Download New Plasma Widgets**.
+2. Search for **TTE Screensaver** and click **Install**.
+3. Open the system tray's ⌃ arrow → **Configure System Tray** → **Entries**, and set
+   **TTE Screensaver** to *Always shown*. (Or log out and back in, and it will appear by itself.)
+
+When the widget first loads, it sets up the rest by itself: the idle service, the scripts,
+and a private Python environment with `terminaltexteffects`. This needs internet once and
+takes up to a minute; the popup shows progress, or the error with a **Retry** button.
+
+### From source
+
 ```sh
 git clone https://github.com/technewsguy/tte-screensaver.git
 cd tte-screensaver
 ./install.sh
+systemctl --user restart plasma-plasmashell.service   # shows the tray icon
 ```
-
-Then restart Plasma so the tray icon appears:
-
-```sh
-systemctl --user restart plasma-plasmashell.service
-```
-
-If the icon is hidden, open the tray's ⌃ arrow → **Configure System Tray** → **Entries**,
-and set **TTE Screensaver** to *Always shown*.
 
 To try it right away, run `tte-screensaver` or click **Preview** in the tray popup.
 
@@ -75,12 +81,16 @@ Settings window rather than editing them by hand.
 
 ## How it works
 
+Everything ships inside the widget package (`widget/`), so the KDE Store version and the
+source version are the same.
+
 | Part | What it does |
 |---|---|
-| `idle-watcher.py` | User service that asks KWin to report idle time over the Wayland `ext_idle_notifier_v1` protocol (pure Python, no extra packages), then starts the screensaver. |
+| `widget/contents/ui/` | The system tray widget and its settings page (QML, no compiling needed). |
+| `widget/contents/code/setup.sh` | Run by the widget each time it loads. Installs or updates the parts below into `$HOME` when the widget's version changes; otherwise does nothing. |
+| `idle-watcher.py` | User service (`tte-screensaver-idle`) that asks KWin to report idle time over the Wayland `ext_idle_notifier_v1` protocol (pure Python, no extra packages), then starts the screensaver. |
 | `tte-screensaver` | Opens a fullscreen, black Konsole window with its own profile (18 px Hack font). |
 | `tte-screensaver-run` | Runs inside that window: picks an effect, plays it with `tte`, and repeats; exits on any key, mouse movement or focus change. |
-| `widget/` | The Plasma system tray widget (QML, no compiling needed). |
 
 `tte` and `pyfiglet` live in their own Python environment in
 `~/.local/share/tte-screensaver/venv`. If a SteamOS update changes the system Python
@@ -91,10 +101,25 @@ calculates every character in Python. You can untick it in Settings.
 
 ## Uninstall
 
+Uninstalling the widget (from **Get New Widgets** or `kpackagetool6`) is enough: within
+about 30 seconds, the idle service notices and removes the rest. Your settings and history
+in `~/.config/tte-screensaver` and `~/.local/state/tte-screensaver` are kept.
+
+From source:
+
 ```sh
 ./uninstall.sh          # keeps your settings
 ./uninstall.sh --purge  # also removes settings and history
 ```
+
+## Building the store package
+
+```sh
+./build-plasmoid.sh     # writes dist/tte-screensaver-<version>.plasmoid
+```
+
+The version comes from `widget/metadata.json`. Bump it for every release, so installed
+copies know to update their background parts.
 
 ## Credits
 

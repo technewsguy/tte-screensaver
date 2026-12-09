@@ -16,6 +16,12 @@ PlasmoidItem {
     property bool active: false
     property bool known: false
     property bool ready: false
+    // The background parts (idle service, scripts, Python environment) ship inside this
+    // widget and are installed into $HOME by contents/code/setup.sh when the widget loads.
+    property string setupState: "running"   // running | ready | error
+    property string setupError: ""
+    readonly property string setupScript: decodeURIComponent(
+        Qt.resolvedUrl("../code/setup.sh").toString().replace(/^file:\/\//, ""))
     property string nowPlaying: ""
     property var history: []   // newest first: [{ time: Date, effect: string }]
 
@@ -30,12 +36,17 @@ PlasmoidItem {
     onCfgSkipVRChanged: if (ready) configTimer.restart()
     onCfgBannerChanged: if (ready) bannerTimer.restart()
     onCfgFontChanged: if (ready) bannerTimer.restart()
-    Component.onCompleted: ready = true
+    Component.onCompleted: {
+        ready = true
+        runSetup(false)
+    }
 
     Plasmoid.icon: "preferences-desktop-screensaver"
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     toolTipMainText: i18n("TTE Screensaver")
-    toolTipSubText: !known ? "" : active
+    toolTipSubText: setupState === "running" ? i18n("Setting up…")
+        : setupState === "error" ? i18n("Setup failed: click for details")
+        : !known ? "" : active
         ? i18n("On: starts after %1 of inactivity", formatDuration(cfgTimeout))
         : i18n("Off")
 
@@ -48,6 +59,21 @@ PlasmoidItem {
         return s === 0 ? i18n("%1 min", m) : i18n("%1 min %2 s", m, s)
     }
 
+    function runSetup(force) {
+        setupState = "running"
+        exec.run("bash " + shellQuote(setupScript) + (force ? " --force" : ""), (code, out, err) => {
+            if (code === 0) {
+                setupState = "ready"
+                setupError = ""
+            } else {
+                const lines = String(err || "").trim().split("\n").filter(l => l.trim() !== "")
+                setupError = lines.length > 0 ? lines.slice(-3).join("\n")
+                                              : i18n("Setup failed (exit code %1).", code)
+                setupState = "error"
+            }
+            refresh()
+        })
+    }
     function refresh() {
         exec.run("systemctl --user is-active " + service, (code, out) => {
             active = out.trim() === "active"
@@ -132,8 +158,26 @@ PlasmoidItem {
             anchors.margins: Kirigami.Units.largeSpacing
             spacing: Kirigami.Units.smallSpacing
 
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: root.setupState !== "ready"
+                type: root.setupState === "error" ? Kirigami.MessageType.Error
+                                                  : Kirigami.MessageType.Information
+                text: root.setupState === "error" ? root.setupError
+                    : i18n("Setting up the screensaver. The first time, this downloads terminaltexteffects and can take a minute.")
+                actions: [
+                    Kirigami.Action {
+                        text: i18n("Retry")
+                        icon.name: "view-refresh"
+                        visible: root.setupState === "error"
+                        onTriggered: root.runSetup(true)
+                    }
+                ]
+            }
+
             RowLayout {
                 Layout.fillWidth: true
+                enabled: root.setupState === "ready"
                 PlasmaComponents.Label {
                     text: i18n("Start when idle")
                     Layout.fillWidth: true
@@ -155,6 +199,7 @@ PlasmoidItem {
             RowLayout {
                 Layout.topMargin: Kirigami.Units.largeSpacing
                 PlasmaComponents.Button {
+                    enabled: root.setupState === "ready"
                     icon.name: "media-playback-start"
                     text: i18n("Preview")
                     onClicked: root.preview("")
@@ -202,6 +247,7 @@ PlasmoidItem {
                     delegate: PlasmaComponents.ItemDelegate {
                         required property var modelData
                         width: ListView.view.width
+                        enabled: root.setupState === "ready"
                         onClicked: root.preview(modelData.effect)
                         contentItem: RowLayout {
                             PlasmaComponents.Label {

@@ -13,6 +13,27 @@ import sys
 import time
 
 CONFIG = os.path.expanduser("~/.config/tte-screensaver/config")
+WIDGET_ID = "io.github.technewsguy.tte-screensaver"
+UNINSTALL = os.path.expanduser("~/.local/share/tte-screensaver/uninstall.sh")
+
+
+def widget_installed():
+    data_dirs = [os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")]
+    data_dirs += (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
+    return any(os.path.isdir(os.path.join(d, "plasma", "plasmoids", WIDGET_ID)) for d in data_dirs if d)
+
+
+def clean_up_if_widget_removed():
+    """The widget installs this service; if the widget is uninstalled, remove the rest too."""
+    if widget_installed():
+        return False
+    time.sleep(30)  # an update replaces the widget folder: make sure it's really gone
+    if widget_installed() or not os.path.exists(UNINSTALL):
+        return False
+    print("widget was uninstalled; removing the screensaver", flush=True)
+    # Run outside this service: the uninstaller stops it, which would kill a child process.
+    subprocess.run(["systemd-run", "--user", "--collect", "bash", UNINSTALL])
+    return True
 
 
 def load_config():
@@ -100,6 +121,8 @@ def main():
     if "KDE" not in os.environ.get("XDG_CURRENT_DESKTOP", ""):
         print("not a KDE session; exiting", flush=True)
         return 0
+    if clean_up_if_widget_removed():
+        return 0
     timeout = load_timeout()
     wl = Wayland()
     registry, sync_cb = wl.new_id(), wl.new_id()
@@ -137,6 +160,8 @@ def main():
         if obj != notification:
             continue
         if op == 0:  # idled
+            if clean_up_if_widget_removed():
+                return 0
             reason = should_skip()
             if reason:
                 print(f"idle, skipped: {reason}", flush=True)
