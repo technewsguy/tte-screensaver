@@ -1,14 +1,14 @@
 [Appearance]
-ColorScheme=Vapor-Black
+ColorScheme=TTE-Black
 # 18 px, the size Omarchy uses: about 11x22 px per character
 Font=Hack,13.5
 DimmWhenInactive=false
 
 [General]
-Name=SteamOS Screensaver
+Name=TTE Screensaver
 Parent=FALLBACK/
-LocalTabTitleFormat=SteamOS Screensaver
-RemoteTabTitleFormat=SteamOS Screensaver
+LocalTabTitleFormat=TTE Screensaver
+RemoteTabTitleFormat=TTE Screensaver
 ShowTerminalSizeHint=false
 TerminalCenter=true
 TerminalMargin=0

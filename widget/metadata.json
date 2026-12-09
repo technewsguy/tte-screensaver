@@ -1,6 +1,6 @@
 {
     "KPlugin": {
-        "Id": "steamos.screensaver.tray",
+        "Id": "io.github.technewsguy.tte-screensaver",
         "Name": "TTE Screensaver",
         "Description": "Animated terminal-text screensaver for the Plasma desktop",
         "Icon": "preferences-desktop-screensaver",

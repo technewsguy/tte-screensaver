@@ -1,9 +1,9 @@
 #!/bin/bash
 # Runs inside the fullscreen Konsole: loop tte effects until any input.
-TTE="$HOME/.local/share/steamos-screensaver/venv/bin/tte"
-ART="$HOME/.config/steamos-screensaver/screensaver.txt"
+TTE="$HOME/.local/share/tte-screensaver/venv/bin/tte"
+ART="$HOME/.config/tte-screensaver/screensaver.txt"
 EXCLUDE="dev_worm"
-CONF="$HOME/.config/steamos-screensaver/config"
+CONF="$HOME/.config/tte-screensaver/config"
 [ -f "$CONF" ] && source "$CONF"
 
 ALL_EFFECTS="beams binarypath blackhole bouncyballs bubbles burn colorshift crumble decrypt
@@ -22,8 +22,8 @@ forced=""
 [[ -n "$1" && " $(echo $ALL_EFFECTS) " == *" $1 "* ]] && forced=$1
 
 # What's playing, for the tray widget. History keeps the last 50 effects across reboots.
-RUN_STATE="${XDG_RUNTIME_DIR:-/tmp}/steamos-screensaver"
-HISTORY="$HOME/.local/state/steamos-screensaver/history"
+RUN_STATE="${XDG_RUNTIME_DIR:-/tmp}/tte-screensaver"
+HISTORY="$HOME/.local/state/tte-screensaver/history"
 mkdir -p "$RUN_STATE" "${HISTORY%/*}"
 record() {
   echo "$1" > "$RUN_STATE/now-playing"

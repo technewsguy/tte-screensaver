@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-CONFIG = os.path.expanduser("~/.config/steamos-screensaver/config")
+CONFIG = os.path.expanduser("~/.config/tte-screensaver/config")
 
 
 def load_config():
@@ -86,7 +86,7 @@ def should_skip():
     skip_vr = load_config().get("SKIP_STEAMVR", "true") != "false"
     if skip_vr and subprocess.run(["pgrep", "-x", "vrcompositor"], capture_output=True).returncode == 0:
         return "SteamVR running"
-    if subprocess.run(["pgrep", "-f", "steamos-screensaver-run"], capture_output=True).returncode == 0:
+    if subprocess.run(["pgrep", "-f", "tte-screensaver-run"], capture_output=True).returncode == 0:
         return "already running"
     locked = subprocess.run(
         ["qdbus6", "org.freedesktop.ScreenSaver", "/ScreenSaver", "org.freedesktop.ScreenSaver.GetActive"],
@@ -142,7 +142,7 @@ def main():
                 print(f"idle, skipped: {reason}", flush=True)
             else:
                 print(f"idle at {time.strftime('%H:%M:%S')}, launching", flush=True)
-                subprocess.Popen(["steamos-screensaver"], start_new_session=True)
+                subprocess.Popen(["tte-screensaver"], start_new_session=True)
         elif op == 1:  # resumed
             print("resumed", flush=True)
 

@@ -10,9 +10,9 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
-    readonly property string service: "steamos-screensaver-idle.service"
-    readonly property string confDir: "\"$HOME/.config/steamos-screensaver\""
-    readonly property string python: "\"$HOME/.local/share/steamos-screensaver/venv/bin/python\""
+    readonly property string service: "tte-screensaver-idle.service"
+    readonly property string confDir: "\"$HOME/.config/tte-screensaver\""
+    readonly property string python: "\"$HOME/.local/share/tte-screensaver/venv/bin/python\""
     property bool active: false
     property bool known: false
     property bool ready: false
@@ -53,8 +53,8 @@ PlasmoidItem {
             active = out.trim() === "active"
             known = true
         })
-        exec.run("cat \"${XDG_RUNTIME_DIR:-/tmp}/steamos-screensaver/now-playing\" 2>/dev/null; echo ---; "
-                 + "tail -n 30 \"$HOME/.local/state/steamos-screensaver/history\" 2>/dev/null", (code, out) => {
+        exec.run("cat \"${XDG_RUNTIME_DIR:-/tmp}/tte-screensaver/now-playing\" 2>/dev/null; echo ---; "
+                 + "tail -n 30 \"$HOME/.local/state/tte-screensaver/history\" 2>/dev/null", (code, out) => {
             const parts = out.split("---\n")
             nowPlaying = (parts[0] || "").trim()
             history = (parts[1] || "").split("\n")
@@ -76,7 +76,7 @@ PlasmoidItem {
         root.expanded = false
         const first = /^[a-z_]+$/.test(effect || "") ? " " + effect : ""
         // Give the popup time to close and the hand time to leave the mouse.
-        exec.run("sleep 1.5; systemd-run --user --collect \"$HOME/.local/bin/steamos-screensaver\"" + first)
+        exec.run("sleep 1.5; systemd-run --user --collect \"$HOME/.local/bin/tte-screensaver\"" + first)
     }
     function writeConfig() {
         const excluded = ["dev_worm"].concat(cfgExcluded.split(" ").filter(e => /^[a-z_]+$/.test(e)))

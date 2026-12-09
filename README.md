@@ -49,7 +49,7 @@ systemctl --user restart plasma-plasmashell.service
 If the icon is hidden, open the tray's ⌃ arrow → **Configure System Tray** → **Entries**,
 and set **TTE Screensaver** to *Always shown*.
 
-To try it right away, run `steamos-screensaver` or click **Preview** in the tray popup.
+To try it right away, run `tte-screensaver` or click **Preview** in the tray popup.
 
 ## Usage
 
@@ -64,13 +64,13 @@ From a terminal:
 
 | What | Command |
 |---|---|
-| Start it now | `steamos-screensaver` |
-| Start with a given effect | `steamos-screensaver fireworks` |
-| Turn off | `systemctl --user disable --now steamos-screensaver-idle` |
-| Turn on | `systemctl --user enable --now steamos-screensaver-idle` |
-| Watch the idle log | `journalctl --user -u steamos-screensaver-idle -f` |
+| Start it now | `tte-screensaver` |
+| Start with a given effect | `tte-screensaver fireworks` |
+| Turn off | `systemctl --user disable --now tte-screensaver-idle` |
+| Turn on | `systemctl --user enable --now tte-screensaver-idle` |
+| Watch the idle log | `journalctl --user -u tte-screensaver-idle -f` |
 
-Settings live in `~/.config/steamos-screensaver/`. The widget rewrites them, so use its
+Settings live in `~/.config/tte-screensaver/`. The widget rewrites them, so use its
 Settings window rather than editing them by hand.
 
 ## How it works
@@ -78,12 +78,12 @@ Settings window rather than editing them by hand.
 | Part | What it does |
 |---|---|
 | `idle-watcher.py` | User service that asks KWin to report idle time over the Wayland `ext_idle_notifier_v1` protocol (pure Python, no extra packages), then starts the screensaver. |
-| `steamos-screensaver` | Opens a fullscreen, black Konsole window with its own profile (18 px Hack font). |
-| `steamos-screensaver-run` | Runs inside that window: picks an effect, plays it with `tte`, and repeats; exits on any key, mouse movement or focus change. |
+| `tte-screensaver` | Opens a fullscreen, black Konsole window with its own profile (18 px Hack font). |
+| `tte-screensaver-run` | Runs inside that window: picks an effect, plays it with `tte`, and repeats; exits on any key, mouse movement or focus change. |
 | `widget/` | The Plasma system tray widget (QML, no compiling needed). |
 
 `tte` and `pyfiglet` live in their own Python environment in
-`~/.local/share/steamos-screensaver/venv`. If a SteamOS update changes the system Python
+`~/.local/share/tte-screensaver/venv`. If a SteamOS update changes the system Python
 version, the launcher rebuilds it automatically (this needs internet).
 
 **Note:** the `matrix` effect runs for about 3 minutes at full-screen size, because `tte`

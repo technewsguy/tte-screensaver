@@ -1,10 +1,10 @@
 #!/bin/bash
 # Launch the screensaver now (the idle watcher calls this; bind it to a shortcut too).
 # Optional argument: the effect to play first.
-pgrep -f steamos-screensaver-run >/dev/null && exit 0
+pgrep -f tte-screensaver-run >/dev/null && exit 0
 
 # A SteamOS update can bump the system Python, which breaks the venv. Rebuild it if so.
-VENV="$HOME/.local/share/steamos-screensaver/venv"
+VENV="$HOME/.local/share/tte-screensaver/venv"
 if ! "$VENV/bin/python" -c "import pyfiglet, terminaltexteffects" 2>/dev/null; then
   echo "tte not working; rebuilding $VENV" >&2
   rm -rf "$VENV"
@@ -12,5 +12,5 @@ if ! "$VENV/bin/python" -c "import pyfiglet, terminaltexteffects" 2>/dev/null; t
     || { echo "rebuild failed (offline?)" >&2; exit 1; }
 fi
 
-exec konsole --separate --profile "SteamOS Screensaver" --fullscreen --hide-menubar --hide-toolbars \
-  --hide-tabbar --notransparency -e "$HOME/.local/bin/steamos-screensaver-run" "$@"
+exec konsole --separate --profile "TTE Screensaver" --fullscreen --hide-menubar --hide-toolbars \
+  --hide-tabbar --notransparency -e "$HOME/.local/bin/tte-screensaver-run" "$@"
