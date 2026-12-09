@@ -1,0 +1,4 @@
+# Seconds of inactivity before the screensaver starts
+IDLE_TIMEOUT=150
+# Effects to skip (space-separated; see: tte --help)
+EXCLUDE="dev_worm"

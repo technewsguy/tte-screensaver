@@ -1,0 +1,23 @@
+{
+    "KPlugin": {
+        "Id": "steamos.screensaver.tray",
+        "Name": "TTE Screensaver",
+        "Description": "Animated terminal-text screensaver for the Plasma desktop",
+        "Icon": "preferences-desktop-screensaver",
+        "Category": "Utilities",
+        "License": "MIT",
+        "Version": "1.0",
+        "EnabledByDefault": true,
+        "Authors": [
+            {
+                "Name": "technewsguy"
+            }
+        ],
+        "Website": "https://github.com/technewsguy/tte-screensaver",
+        "BugReportUrl": "https://github.com/technewsguy/tte-screensaver/issues"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "ApplicationStatus"
+}

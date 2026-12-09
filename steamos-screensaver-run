@@ -1,0 +1,85 @@
+#!/bin/bash
+# Runs inside the fullscreen Konsole: loop tte effects until any input.
+TTE="$HOME/.local/share/steamos-screensaver/venv/bin/tte"
+ART="$HOME/.config/steamos-screensaver/screensaver.txt"
+EXCLUDE="dev_worm"
+CONF="$HOME/.config/steamos-screensaver/config"
+[ -f "$CONF" ] && source "$CONF"
+
+ALL_EFFECTS="beams binarypath blackhole bouncyballs bubbles burn colorshift crumble decrypt
+  errorcorrect expand fireworks highlight laseretch matrix middleout orbittingvolley overflow
+  pour print rain randomsequence rings scattered slice slide smoke spotlights spray swarm
+  sweep synthgrid thunderstorm unstable vhstape waves wipe"
+
+effects=()
+for e in $ALL_EFFECTS; do
+  [[ " $EXCLUDE " == *" $e "* ]] || effects+=("$e")
+done
+[ ${#effects[@]} -eq 0 ] && effects=(beams)
+
+# Optional first effect (the widget's "play this one" preview). Any effect may be named.
+forced=""
+[[ -n "$1" && " $(echo $ALL_EFFECTS) " == *" $1 "* ]] && forced=$1
+
+# What's playing, for the tray widget. History keeps the last 50 effects across reboots.
+RUN_STATE="${XDG_RUNTIME_DIR:-/tmp}/steamos-screensaver"
+HISTORY="$HOME/.local/state/steamos-screensaver/history"
+mkdir -p "$RUN_STATE" "${HISTORY%/*}"
+record() {
+  echo "$1" > "$RUN_STATE/now-playing"
+  { tail -n 49 "$HISTORY" 2>/dev/null; echo "$(date +%s) $1"; } > "$HISTORY.new" && mv "$HISTORY.new" "$HISTORY"
+}
+
+# Effect picker, same idea as omarchy.org's screensaver: never repeat the last
+# effect, and weight each one by 1/(times shown + 1) so all of them come up evenly.
+declare -A shown
+last=""
+pick_effect() {
+  local pool=() e total=0 ticket
+  for e in "${effects[@]}"; do
+    [ ${#effects[@]} -gt 1 ] && [ "$e" = "$last" ] && continue
+    pool+=("$e")
+    total=$(( total + 1000000 / (${shown[$e]:-0} + 1) ))
+  done
+  ticket=$(( (RANDOM << 15 | RANDOM) % total ))
+  effect=${pool[-1]}
+  for e in "${pool[@]}"; do
+    ticket=$(( ticket - 1000000 / (${shown[$e]:-0} + 1) ))
+    if [ $ticket -lt 0 ]; then effect=$e; break; fi
+  done
+  shown[$effect]=$(( ${shown[$effect]:-0} + 1 ))
+  last=$effect
+}
+
+cleanup() {
+  kill "$tte_pid" 2>/dev/null
+  rm -f "$RUN_STATE/now-playing"
+  printf '\e[?1003l\e[?1004l\e[?25h'
+  exit 0
+}
+trap cleanup INT TERM HUP QUIT
+
+# Black background, hidden cursor, report any mouse motion and focus changes as input.
+printf '\e]11;rgb:00/00/00\a\e[?25l\e[?1003h\e[?1004h'
+stty -echo
+sleep 0.5
+read -r -t 0.2 -s -n 10000 _ # drain the focus-in report sent at startup
+
+while true; do
+  if [ -n "$forced" ]; then
+    effect=$forced; forced=""
+    shown[$effect]=$(( ${shown[$effect]:-0} + 1 )); last=$effect
+  else
+    pick_effect
+  fi
+  record "$effect"
+  clear
+  "$TTE" -i "$ART" --frame-rate 120 --canvas-width 0 --canvas-height 0 \
+    --anchor-canvas c --anchor-text c --no-eol --no-restore-cursor "$effect" &
+  tte_pid=$!
+  while kill -0 "$tte_pid" 2>/dev/null; do
+    if read -r -s -n 1 -t 1; then cleanup; fi
+  done
+  # Hold the finished frame briefly before the next effect.
+  if read -r -s -n 1 -t 3; then cleanup; fi
+done
