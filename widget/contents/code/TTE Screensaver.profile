@@ -14,6 +14,8 @@ TerminalCenter=true
 TerminalMargin=0
 
 [Scrolling]
+# Konsole marks newly scrolled lines with a blue bar in the left margin; tte scrolls on start
+HighlightScrolledLines=false
 ScrollBarPosition=2
 
 [Terminal Features]
